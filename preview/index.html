@@ -70,13 +70,28 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
 .lock-input input{width:100%;height:54px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:17px;text-align:center;letter-spacing:.1em;outline:0}.lock-input input:focus{border-color:var(--gold)}
 .lock-btn{width:100%;height:54px;margin-top:12px;border:0;border-radius:14px;color:#fff;background:var(--dark);font-size:16px;font-weight:700}
 .lock-link{display:inline-block;margin-top:16px;color:var(--soft);font-size:14px;text-decoration:none;border-bottom:1px solid var(--line)}.lock-link:hover{color:var(--gold)}
+
+/* 初階懶人包 */
+.pack{margin:0 auto 70px}.pack-head{text-align:center;margin-bottom:26px}.pack-head .en{color:var(--gold);font-size:15px;font-style:italic}.pack-head h2{margin-top:6px;font-family:"Noto Serif TC",serif;font-size:clamp(28px,4vw,40px)}.pack-head p{color:var(--soft);font-size:16px;margin-top:6px}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}.ptab{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--soft);font-size:15px;font-weight:700}.ptab.active{background:var(--dark);color:#fff;border-color:var(--dark)}.ptab small{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:15px;margin-right:6px}
+.ppanel{display:none;padding:34px;border:1px solid var(--line);border-radius:26px;background:var(--paper);box-shadow:var(--shadow)}.ppanel.active{display:block}
+.ppanel h3{font-family:"Noto Serif TC",serif;font-size:26px}.ppanel .sub{color:var(--soft);font-size:15px;margin:6px 0 22px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.rule{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}.rule b{display:block;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1}.rule h4{margin:8px 0 4px;font-size:17px}.rule p{color:var(--soft);font-size:14px}
+.table{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:15px}.table th,.table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--gold);font-weight:700;font-size:14px}
+.prompt{position:relative;margin-top:12px;padding:18px 18px 16px;border-radius:16px;background:var(--dark);color:#f4ede2}.prompt .t{color:var(--gold2);font-size:13px;letter-spacing:.1em;margin-bottom:6px}.prompt pre{white-space:pre-wrap;font-family:"Noto Sans TC",sans-serif;font-size:15px;line-height:1.8}.prompt button{margin-top:12px;padding:9px 16px;border:0;border-radius:10px;background:var(--gold2);color:var(--dark);font-weight:700;font-size:14px}
+.checks{display:grid;gap:10px}.check{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-size:16px}.check input{width:22px;height:22px;margin-top:2px;accent-color:#b8914e;flex:none}.check small{display:block;color:var(--mute);font-size:13px}.check.done{background:var(--goldbg)}
+.weeks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.week h4{font-family:"Noto Serif TC",serif;font-size:19px;margin-bottom:10px}.week h4 span{color:var(--gold);font-family:"Cormorant Garamond",serif;margin-right:8px}
+.progress{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:0 0 18px}.progress i{display:block;height:100%;width:0;background:var(--gold);transition:.3s}
+.pack-note{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);border-radius:10px;background:var(--goldbg);color:var(--soft);font-size:14px}
+@media(max-width:860px){.rules,.weeks{grid-template-columns:1fr}.ppanel{padding:22px 18px}}
+
 @media(max-width:860px){.lab,.trend-grid,.trend-head,.course-cta{grid-template-columns:1fr}.trend,.course-cta{padding:28px 22px}.course-actions{min-width:0}.footer{flex-direction:column}}
 @media(max-width:520px){.hero{padding:50px 0 36px}.hero p{font-size:15px}.nav{height:68px}.brand small{display:none}.nav-course{padding:9px 14px;font-size:13px}.form,.results{padding:18px}.result-card{grid-template-columns:32px 1fr 32px;padding:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="wrap nav"><div class="brand"><span class="brand-mark">LC</span><div><b>LUXCAT 未來商學院</b><small>SHORT VIDEO CLASS</small></div></div><a class="nav-course" href="https://agentone.metaepoch.life/link/channels/0KghAqovcW" target="_blank" rel="noopener">報名課程</a></header>
+<header class="wrap nav"><div class="brand"><span class="brand-mark">LC</span><div><b>LUXCAT 未來商學院</b><small>SHORT VIDEO CLASS</small></div></div><div style="display:flex;gap:8px"><a class="nav-course" href="#pack" style="background:transparent;color:var(--ink);border:1px solid var(--line)">懶人包</a><a class="nav-course" href="https://agentone.metaepoch.life/link/channels/0KghAqovcW" target="_blank" rel="noopener">報名課程</a></div></header>
 
 <main class="wrap">
   <section class="hero">
@@ -143,6 +158,111 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
       </div>
     </div>
   </section>
+
+  <section class="pack" id="pack">
+    <div class="pack-head"><span class="en">Starter Kit</span><h2>短影音初階懶人包</h2><p>留言領取的資料都在這裡，點上面的分頁就能看</p></div>
+    <div class="ptabs">
+      <button class="ptab active" data-p="trend"><small>01</small>本週熱門話題 AI 問法</button>
+      <button class="ptab" data-p="sfx"><small>02</small>AI 配音效指令</button>
+      <button class="ptab" data-p="color"><small>03</small>字幕重點上色公式</button>
+      <button class="ptab" data-p="task"><small>04</small>素人 30 天任務表</button>
+      <button class="ptab" data-p="shoot"><small>05</small>手機拍出質感檢查表</button>
+      <button class="ptab" data-p="team"><small>06</small>AI 小編問法清單</button>
+    </div>
+
+    <div class="ppanel active" data-p="trend">
+      <h3>本週熱門話題 AI 問法</h3><p class="sub">不知道這週拍什麼？用上面「叫 AI 幫你找本週熱門」那一區，填兩格就能複製問法</p>
+      <a class="course-button" href="#trend" style="display:inline-block">前往填寫 ↑</a>
+    </div>
+
+    <div class="ppanel" data-p="sfx">
+      <h3>AI 配音效指令</h3><p class="sub">影片太安靜，觀眾就滑走。只要記住三件事</p>
+      <div class="rules">
+        <div class="rule"><b>01</b><h4>準備一個音效庫</h4><p>一支片 5～10 個就夠，常用的先收好</p></div>
+        <div class="rule"><b>02</b><h4>對準畫面那一格</h4><p>字跳出來那一下就要有聲音，早一點晚一點都會怪</p></div>
+        <div class="rule"><b>03</b><h4>音效比人聲小</h4><p>講到重點，音樂就讓一下，觀眾才聽得清楚</p></div>
+      </div>
+      <table class="table"><tr><th>音效</th><th>什麼時候用</th></tr>
+        <tr><td>叮</td><td>講到重點、數字出現</td></tr><tr><td>啵</td><td>字卡、圖片跳出來</td></tr><tr><td>咻</td><td>換段落、轉場</td></tr><tr><td>過關</td><td>做對了、示範正確的</td></tr><tr><td>失敗</td><td>做錯了、常見錯誤</td></tr></table>
+      <div class="prompt"><div class="t">複製給 ChatGPT／Gemini：幫你標出哪裡要放音效</div><pre>以下是我的短影音腳本。
+請幫我標出：哪一句要放音效、放哪一種（叮／啵／咻／過關／失敗），一支片最多 8 個。
+用表格回答：句子｜音效｜原因。
+
+（把你的腳本貼在這裡）</pre><button class="pcopy">複製</button></div>
+      <p class="pack-note">剪映、CapCut 都有免費音效庫，搜尋「叮」「轉場」就找得到</p>
+    </div>
+
+    <div class="ppanel" data-p="color">
+      <h3>字幕重點上色公式</h3><p class="sub">字幕全部長一樣，客人就抓不到重點</p>
+      <div class="rules">
+        <div class="rule"><b>01</b><h4>數字一定上色</h4><p>25 克、3 天、5 個步驟，眼睛會先看到數字</p></div>
+        <div class="rule"><b>02</b><h4>一句只亮一個</h4><p>全部都上色，等於全部都沒有重點</p></div>
+        <div class="rule"><b>03</b><h4>整支只用一種顏色</h4><p>用你的品牌色，客人看久了就記得你</p></div>
+      </div>
+      <table class="table"><tr><th>最該上色的字</th><th>例子</th></tr>
+        <tr><td>數字</td><td>一天 <b>25 克</b>纖維、染完 <b>48 小時</b>再洗頭</td></tr>
+        <tr><td>結果</td><td>一上手就<b>顯白</b></td></tr><tr><td>對比</td><td>不是手機比較好 是<b>光</b>不一樣</td></tr><tr><td>要客人做的事</td><td>留言【<b>重點</b>】</td></tr></table>
+      <div class="prompt"><div class="t">複製給 ChatGPT／Gemini：幫你挑出每句要上色的字</div><pre>以下是我的影片字幕，一行一句。
+請幫我每一句只挑 1 個最該上色的詞（優先：數字、結果、對比詞、要客人做的事），沒有就不用挑。
+用「句子｜上色的詞」回答。
+
+（把字幕貼在這裡）</pre><button class="pcopy">複製</button></div>
+    </div>
+
+    <div class="ppanel" data-p="task">
+      <h3>素人短影音 30 天任務表</h3><p class="sub">第一個月不用做很多，一週專心一件事。勾選會自動記在這台手機上</p>
+      <div class="progress"><i id="taskBar"></i></div>
+      <div class="weeks">
+        <div class="week"><h4><span>W1</span>決定跟誰說話</h4><div class="checks">
+          <label class="check"><input type="checkbox" data-k="t1">寫下你最想服務的「一個客人」<small>年紀、工作、最煩惱的事</small></label>
+          <label class="check"><input type="checkbox" data-k="t2">列出客人最常問你的 10 個問題</label>
+          <label class="check"><input type="checkbox" data-k="t3">把 IG 自我介紹改成一句話看懂你在做什麼</label></div></div>
+        <div class="week"><h4><span>W2</span>同一個問題換 10 種講法</h4><div class="checks">
+          <label class="check"><input type="checkbox" data-k="t4">從 10 個問題裡挑 1 個</label>
+          <label class="check"><input type="checkbox" data-k="t5">用不同開頭拍 3 支：錯誤、案例、步驟</label>
+          <label class="check"><input type="checkbox" data-k="t6">每支都在 30～45 秒內講完</label></div></div>
+        <div class="week"><h4><span>W3</span>每支只叫客人做一件事</h4><div class="checks">
+          <label class="check"><input type="checkbox" data-k="t7">每支結尾選一個：留言／收藏／私訊</label>
+          <label class="check"><input type="checkbox" data-k="t8">準備一份可以「留言領取」的小資料</label>
+          <label class="check"><input type="checkbox" data-k="t9">回覆每一則留言</label></div></div>
+        <div class="week"><h4><span>W4</span>看數據 留下有效的</h4><div class="checks">
+          <label class="check"><input type="checkbox" data-k="t10">找出觀看最高的 2 支，寫下它們的開頭</label>
+          <label class="check"><input type="checkbox" data-k="t11">用同樣的開頭，換題目再拍 2 支</label>
+          <label class="check"><input type="checkbox" data-k="t12">排好下個月一週要發幾支、哪天發</label></div></div>
+      </div>
+    </div>
+
+    <div class="ppanel" data-p="shoot">
+      <h3>手機拍出質感檢查表</h3><p class="sub">開拍前花 1 分鐘，從上到下勾一遍</p>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-k="s1">面對窗戶，光從前面打過來<small>背對窗戶臉會黑掉</small></label>
+        <label class="check"><input type="checkbox" data-k="s2">手機放在眼睛的高度<small>由下往上多下巴，由上往下人變小</small></label>
+        <label class="check"><input type="checkbox" data-k="s3">人離牆往前走一步<small>背景比較乾淨，也不會有影子黏在牆上</small></label>
+        <label class="check"><input type="checkbox" data-k="s4">背景收掉三樣雜物</label>
+        <label class="check"><input type="checkbox" data-k="s5">擦一下手機鏡頭<small>畫面霧霧的多半是鏡頭有指紋</small></label>
+        <label class="check"><input type="checkbox" data-k="s6">手機用腳架或靠穩，不要拿在手上晃</label>
+        <label class="check"><input type="checkbox" data-k="s7">安靜的房間錄，手機離嘴巴一個拳頭</label>
+        <label class="check"><input type="checkbox" data-k="s8">直拍、上半身入鏡，頭上留一點空間</label>
+      </div>
+    </div>
+
+    <div class="ppanel" data-p="team">
+      <h3>AI 小編問法清單</h3><p class="sub">把 AI 當成你的 5 個小編。【】的地方會自動換成你在上面填的行業和客人</p>
+      <div class="prompt"><div class="t">小編 01｜寫文案</div><pre>我是【你的行業】，客人主要是【你的客人】。
+這是我今天要發的作品／照片內容：（簡單描述）
+請幫我寫一段 IG 文案：一句一行、不要太長、口語一點，最後提醒客人私訊預約。</pre><button class="pcopy">複製</button></div>
+      <div class="prompt"><div class="t">小編 02｜想題目</div><pre>我是【你的行業】，客人主要是【你的客人】。
+請先上網查這週台灣的熱門話題，挑 3 個跟我有關的，每個給我一句影片開頭。</pre><button class="pcopy">複製</button></div>
+      <div class="prompt"><div class="t">小編 03｜回留言</div><pre>我是【你的行業】。客人在留言問：「（貼上留言）」
+請幫我寫一個有溫度、不硬推銷的回覆草稿，50 字以內，最後邀請他私訊我。</pre><button class="pcopy">複製</button></div>
+      <div class="prompt"><div class="t">小編 04｜排行程</div><pre>我是【你的行業】，一週可以發 3～4 支短影音。
+請幫我排一週的發片表：星期幾、主題類型（作品／教學／客人問答／日常）、一句開頭。用表格。</pre><button class="pcopy">複製</button></div>
+      <div class="prompt"><div class="t">小編 05｜改自我介紹</div><pre>我是【你的行業】，客人主要是【你的客人】。
+這是我現在的 IG 自我介紹：（貼上）
+請幫我改成 3 行：第一行說我是誰、第二行說我能幫客人什麼、第三行告訴客人怎麼預約。給我 3 個版本。</pre><button class="pcopy">複製</button></div>
+      <p class="pack-note">AI 幫你省時間，但最後按下發布的還是你。發之前一定自己讀一遍，改成你會講的話</p>
+    </div>
+  </section>
 </main>
 
 <section class="wrap course-cta" id="course">
@@ -206,6 +326,25 @@ updateHint();
   [who,cli,ind].forEach(e=>e.addEventListener('input',draw));draw();
   document.getElementById('tCopy').addEventListener('click',async()=>{const t=txt(false);try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
     const el=document.getElementById('toast');el.textContent='已複製！貼到 ChatGPT 或 Gemini 送出 ✦';el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2000)});
+})();
+</script>
+
+<script>
+(function(){
+  const tabs=[...document.querySelectorAll('.ptab')],pans=[...document.querySelectorAll('.ppanel')];
+  function open(k,scroll){tabs.forEach(t=>t.classList.toggle('active',t.dataset.p===k));pans.forEach(p=>p.classList.toggle('active',p.dataset.p===k));if(scroll)document.getElementById('pack').scrollIntoView({behavior:'smooth'})}
+  tabs.forEach(t=>t.addEventListener('click',()=>{open(t.dataset.p);try{history.replaceState(null,'','#'+t.dataset.p)}catch(e){}}));
+  const h=location.hash.slice(1);if(pans.some(p=>p.dataset.p===h))setTimeout(()=>open(h,true),300);
+  const who=()=>(document.getElementById('tWho').value.trim()||document.getElementById('industry').value.trim()),cli=()=>document.getElementById('tClient').value.trim();
+  function fill(t){const w=who(),c=cli();if(w)t=t.split('【你的行業】').join(w);if(c)t=t.split('【你的客人】').join(c);return t}
+  const pres=[...document.querySelectorAll('.ppanel .prompt pre')];pres.forEach(p=>p.dataset.raw=p.textContent);
+  function redraw(){pres.forEach(p=>p.textContent=fill(p.dataset.raw))}
+  ['tWho','tClient','industry'].forEach(id=>document.getElementById(id).addEventListener('input',redraw));redraw();
+  document.querySelectorAll('.pcopy').forEach(b=>b.addEventListener('click',async()=>{const t=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}const el=document.getElementById('toast');el.textContent='已複製！貼到 ChatGPT 或 Gemini ✦';el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}));
+  const KEY='luxcat_pack_checks';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  const boxes=[...document.querySelectorAll('.check input')];
+  function bar(){const t=boxes.filter(b=>b.dataset.k.startsWith('t')),d=t.filter(b=>b.checked).length;const i=document.getElementById('taskBar');if(i)i.style.width=(d/t.length*100)+'%'}
+  boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.closest('.check').classList.toggle('done',b.checked);b.addEventListener('change',()=>{st[b.dataset.k]=b.checked;b.closest('.check').classList.toggle('done',b.checked);try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}bar()})});bar();
 })();
 </script>
 </body>
