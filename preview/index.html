@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f2ea">
+<meta name="description" content="輸入行業，一鍵產生短影音選題、前三秒開頭，還有本週熱門話題 AI 問法">
+<title>LUXCAT 未來商學院｜短影音選題引擎</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2ea;--paper:#fffdf8;--ink:#2b2520;--soft:#6f655b;--mute:#9b9085;--line:#e7dccb;--gold:#b8914e;--gold2:#d9bd84;--goldbg:#f3e8d3;--dark:#211c18;--radius:22px;--shadow:0 24px 60px rgba(84,60,30,.10)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--ink);background:var(--bg);font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% -5%,rgba(217,189,132,.28),transparent 45%),radial-gradient(ellipse at 95% 30%,rgba(217,189,132,.14),transparent 40%)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selection{background:var(--goldbg)}
+.serif{font-family:"Noto Serif TC",serif}.en{font-family:"Cormorant Garamond",serif;letter-spacing:.12em}
+.wrap{position:relative;width:min(1080px,calc(100% - 32px));margin:auto}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:600}
+.brand b{font-family:"Noto Serif TC",serif;font-size:16px;letter-spacing:.06em}.brand small{display:block;color:var(--mute);font-size:11px;letter-spacing:.18em}
+.nav-course{padding:10px 18px;border-radius:999px;color:#fff;background:var(--dark);text-decoration:none;font-size:14px;font-weight:700;transition:.2s}.nav-course:hover{background:var(--gold)}
+.hero{padding:76px 0 50px;text-align:center}
+.eyebrow{display:inline-block;color:var(--gold);font-size:14px;font-style:italic}
+.hero h1{margin:18px auto 18px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(38px,6.4vw,72px);line-height:1.18;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{max-width:560px;margin:auto;color:var(--soft);font-size:17px}
+.steps{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}.steps span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--soft);font-size:14px}.steps b{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:16px;margin-right:6px}
+.lab{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;padding-bottom:70px}
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);box-shadow:var(--shadow);overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}.panel-head b{font-family:"Noto Serif TC",serif;font-size:17px}.panel-head span{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:20px}
+.form{padding:24px}
+.field-label{display:block;margin-bottom:10px;font-weight:700;font-size:16px}.field-label small{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
+.input-wrap input{width:100%;height:56px;padding:0 18px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:17px;outline:0;transition:.2s}.input-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,145,78,.12)}
+.examples{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.example{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--soft);font-size:14px;transition:.2s}.example:hover{border-color:var(--gold);color:var(--gold)}
+.goal-title{margin:26px 0 10px;font-weight:700;font-size:16px}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:10px}.goal{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;transition:.2s}.goal b{display:block;font-size:15px}.goal small{display:block;margin-top:2px;color:var(--mute);font-size:13px}.goal.active{border-color:var(--gold);background:var(--goldbg)}
+.generate{width:100%;height:58px;margin-top:22px;border:0;border-radius:16px;color:#fff;background:var(--dark);font-size:17px;font-weight:700;letter-spacing:.04em;transition:.2s}.generate:hover{background:var(--gold);transform:translateY(-1px)}.generate:disabled{opacity:.6}
+.hint{margin-top:10px;color:var(--mute);text-align:center;font-size:13px}
+.output{min-height:540px}
+.empty{min-height:480px;display:grid;place-items:center;padding:30px;text-align:center}.empty .mark{width:84px;height:84px;margin:auto;display:grid;place-items:center;border:1px solid var(--gold2);border-radius:50%;color:var(--gold);font-size:28px}.empty h2{margin-top:18px;font-family:"Noto Serif TC",serif;font-size:21px}.empty p{max-width:300px;margin:8px auto 0;color:var(--mute);font-size:15px}
+.results{display:none;padding:22px}.results.show{display:block}
+.result-top{display:flex;justify-content:space-between;gap:12px;align-items:end;margin-bottom:14px}.result-top p{color:var(--gold);font-size:12px;letter-spacing:.14em}.result-top h2{font-family:"Noto Serif TC",serif;font-size:21px}
+.reroll{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px}.reroll:hover{border-color:var(--gold);color:var(--gold)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--soft);font-size:14px;font-weight:700}.tab.active{color:#fff;background:var(--dark);border-color:var(--dark)}
+.result-list{display:grid;gap:9px}.result-card{display:grid;grid-template-columns:38px 1fr 34px;gap:10px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.18s}.result-card:hover{border-color:var(--gold2)}
+.number{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.2}.result-card b{display:block;font-size:16px;line-height:1.55}.result-card small{display:block;margin-top:3px;color:var(--mute);font-size:13px}
+.copy{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--mute);font-size:14px}.copy:hover{border-color:var(--gold);color:var(--gold)}
+.tip-card{margin-top:12px;padding:14px 16px;border-left:3px solid var(--gold);border-radius:10px;background:var(--goldbg);color:var(--soft);font-size:14px}.tip-card b{color:var(--gold)}
+/* 熱門話題問法 */
+.trend{margin:0 auto 70px;padding:46px;border-radius:28px;background:var(--dark);color:#f4ede2;box-shadow:0 30px 80px rgba(33,28,24,.25)}
+.trend-head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-bottom:28px}.trend-head .en{color:var(--gold2);font-size:15px;font-style:italic}.trend h2{margin-top:6px;font-family:"Noto Serif TC",serif;font-size:clamp(28px,4vw,40px);line-height:1.3}.trend h2 em{font-style:normal;color:var(--gold2)}.trend-head p{color:#b9ad9e;font-size:15px;max-width:320px}
+.trend-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px}
+.tstep{display:grid;gap:12px}.tstep label{display:block;font-size:15px;font-weight:700}.tstep label small{color:#9c9183;font-weight:400;margin-left:6px}.tstep input{width:100%;height:52px;margin-top:8px;padding:0 16px;border:1px solid #4a4038;border-radius:12px;background:#2c2621;color:#fff;font-size:16px;outline:0}.tstep input:focus{border-color:var(--gold2)}
+.howto{margin-top:8px;padding:16px;border:1px solid #4a4038;border-radius:14px;font-size:14px;color:#c9bdac}.howto li{margin:4px 0 4px 20px}.howto b{color:var(--gold2)}
+.prompt-box{position:relative;padding:22px;border:1px solid #5a4d40;border-radius:18px;background:#2c2621}.prompt-box .label{color:var(--gold2);font-size:13px;letter-spacing:.12em;margin-bottom:10px}
+.prompt-box pre{white-space:pre-wrap;font-family:"Noto Sans TC",sans-serif;font-size:15px;line-height:1.85;color:#f4ede2}.prompt-box pre mark{background:rgba(217,189,132,.25);color:#fff;border-radius:4px;padding:0 3px}
+.prompt-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.pbtn{padding:12px 18px;border-radius:12px;border:0;font-size:15px;font-weight:700;text-decoration:none}.pbtn.main{background:var(--gold2);color:var(--dark)}.pbtn.ghost{border:1px solid #5a4d40;color:#f4ede2;background:transparent}.pbtn:hover{filter:brightness(1.08)}
+.course-cta{margin:0 auto 70px;padding:44px;border:1px solid var(--line);border-radius:28px;background:var(--paper);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.course-tag{color:var(--gold);font-size:14px;font-style:italic}.course-cta h2{margin:8px 0 10px;font-family:"Noto Serif TC",serif;font-size:clamp(26px,3.6vw,36px);line-height:1.35}.course-cta p{color:var(--soft);font-size:16px}
+.course-actions{display:grid;gap:10px;min-width:240px}.course-button{display:block;padding:16px 22px;border-radius:14px;text-align:center;text-decoration:none;font-size:16px;font-weight:700;color:#fff;background:var(--dark);transition:.2s}.course-button:hover{background:var(--gold)}.course-button.secondary{color:var(--ink);background:transparent;border:1px solid var(--line)}.course-button.secondary:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+.footer{display:flex;justify-content:space-between;gap:20px;padding:24px 0 34px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,14px);padding:11px 18px;border-radius:999px;color:#fff;background:var(--dark);font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.lock{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:rgba(33,28,24,.55);backdrop-filter:blur(8px)}.lock[hidden]{display:none}
+.lock-card{position:relative;width:min(400px,100%);padding:36px 28px 28px;border-radius:24px;background:var(--paper);box-shadow:var(--shadow);text-align:center}
+.lock-close{position:absolute;right:14px;top:12px;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--mute)}
+.lock-ic{width:60px;height:60px;margin:0 auto 14px;display:grid;place-items:center;border:1px solid var(--gold2);border-radius:50%;font-size:24px}
+.lock-card h3{font-family:"Noto Serif TC",serif;font-size:22px}.lock-card p{margin:8px auto 18px;color:var(--soft);font-size:15px}
+.lock-input input{width:100%;height:54px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:17px;text-align:center;letter-spacing:.1em;outline:0}.lock-input input:focus{border-color:var(--gold)}
+.lock-btn{width:100%;height:54px;margin-top:12px;border:0;border-radius:14px;color:#fff;background:var(--dark);font-size:16px;font-weight:700}
+.lock-link{display:inline-block;margin-top:16px;color:var(--soft);font-size:14px;text-decoration:none;border-bottom:1px solid var(--line)}.lock-link:hover{color:var(--gold)}
+@media(max-width:860px){.lab,.trend-grid,.trend-head,.course-cta{grid-template-columns:1fr}.trend,.course-cta{padding:28px 22px}.course-actions{min-width:0}.footer{flex-direction:column}}
+@media(max-width:520px){.hero{padding:50px 0 36px}.hero p{font-size:15px}.nav{height:68px}.brand small{display:none}.nav-course{padding:9px 14px;font-size:13px}.form,.results{padding:18px}.result-card{grid-template-columns:32px 1fr 32px;padding:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><div class="brand"><span class="brand-mark">LC</span><div><b>LUXCAT 未來商學院</b><small>SHORT VIDEO CLASS</small></div></div><a class="nav-course" href="https://agentone.metaepoch.life/link/channels/0KghAqovcW" target="_blank" rel="noopener">報名課程</a></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow en">Short Video Idea Engine</span>
+    <h1>輸入你的行業<br>把<em>專業</em>變成流量</h1>
+    <p>不用再問「今天要拍什麼？」<br>選一個目標，立刻拿到能拍的選題和前三秒開頭</p>
+    <div class="steps"><span><b>01</b>輸入行業</span><span><b>02</b>選擇目標</span><span><b>03</b>直接開拍</span></div>
+  </section>
+
+  <section class="lab">
+    <article class="panel">
+      <div class="panel-head"><b>創作條件</b><span>01</span></div>
+      <div class="form">
+        <label class="field-label" for="industry">你是什麼行業？<small>職業或內容方向</small></label>
+        <div class="input-wrap"><input id="industry" maxlength="24" placeholder="例如：美甲師、營養師" autocomplete="off"></div>
+        <div class="examples"><button class="example">美甲</button><button class="example">美髮</button><button class="example">醫美諮詢</button><button class="example">營養師</button><button class="example">新手媽媽</button><button class="example">寵物</button></div>
+        <p class="goal-title">這支影片最想達成什麼？</p>
+        <div class="goals">
+          <button class="goal active" data-goal="fans"><b>吸引新粉絲</b><small>有共鳴、會被分享</small></button>
+          <button class="goal" data-goal="expert"><b>建立專業</b><small>觀念、破解、教學</small></button>
+          <button class="goal" data-goal="lead"><b>獲得名單</b><small>讓人想留言私訊</small></button>
+          <button class="goal" data-goal="sell"><b>自然帶商品</b><small>情境切入不硬推</small></button>
+        </div>
+        <button class="generate" id="generate">幫我想選題 <span>✦</span></button>
+        <p class="hint" id="hint">免費體驗 1 次・不用登入</p>
+      </div>
+    </article>
+    <article class="panel output">
+      <div class="panel-head"><b>你的選題</b><span>02</span></div>
+      <div class="empty" id="empty"><div><div class="mark">✦</div><h2>輸入行業，選題就會出現在這裡</h2><p>9 個能拍的選題＋6 個前三秒開頭</p></div></div>
+      <div class="results" id="results">
+        <div class="result-top"><div><p id="resultMeta">CONTENT MAP</p><h2 id="resultTitle"></h2></div><button class="reroll" id="reroll">↻ 換一批</button></div>
+        <div class="tabs"><button class="tab active" data-tab="topics">9 個選題</button><button class="tab" data-tab="hooks">6 個開頭</button></div>
+        <div class="result-list" id="resultList"></div>
+        <div class="tip-card"><b>綸綸老師提醒｜</b><span id="coachTip"></span></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="trend" id="trend">
+    <div class="trend-head">
+      <div><span class="en">This Week's Trends</span><h2>不知道這週拍什麼？<br>叫 AI 幫你找<em>本週熱門</em></h2></div>
+      <p>填兩格，複製下面這段問法，貼到 ChatGPT 或 Gemini 就好</p>
+    </div>
+    <div class="trend-grid">
+      <div class="tstep">
+        <div><label for="tWho">1　你是誰？<small>行業＋地區</small></label><input id="tWho" placeholder="例如：台中美甲師" maxlength="30"></div>
+        <div><label for="tClient">2　你的客人是誰？<small>可以不填</small></label><input id="tClient" placeholder="例如：上班族女生" maxlength="30"></div>
+        <ol class="howto">
+          <li>按「複製問法」</li>
+          <li>打開 ChatGPT 或 Gemini，貼上送出</li>
+          <li>一定要讓它<b>上網查</b>，不然會給你舊消息</li>
+          <li>拿到話題後，去 IG 搜一下，確認最近真的有人在拍</li>
+        </ol>
+      </div>
+      <div class="prompt-box">
+        <div class="label en">YOUR PROMPT</div>
+        <pre id="tPrompt"></pre>
+        <div class="prompt-actions">
+          <button class="pbtn main" id="tCopy">複製問法</button>
+          <a class="pbtn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">打開 ChatGPT ↗</a>
+          <a class="pbtn ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">打開 Gemini ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="wrap course-cta" id="course">
+  <div><span class="course-tag en">LUXCAT Future Business School</span><h2>不只給你選題<br>陪你拍出被看見的短影音</h2><p>綸綸老師短影音實戰課：定位、選題、腳本、拍攝到變現，帶你把知道變成做得到</p></div>
+  <div class="course-actions"><a class="course-button" href="https://agentone.metaepoch.life/link/channels/0KghAqovcW" target="_blank" rel="noopener">報名短影音課程 ↗</a><a class="course-button secondary" href="https://www.instagram.com/the.yunmu/" target="_blank" rel="noopener">追蹤綸綸老師</a></div>
+</section>
+
+<footer class="wrap footer"><span>© 2026 LUXCAT 未來商學院・短影音選題引擎</span><span>一個好選題，勝過拍完才祈禱演算法愛你</span></footer>
+<div class="lock" id="lock" hidden>
+  <div class="lock-card">
+    <button class="lock-close" id="lockClose" aria-label="關閉">✕</button>
+    <div class="lock-ic">🔒</div>
+    <h3>免費體驗已用完</h3>
+    <p>輸入解鎖碼，就能無限使用選題引擎</p>
+    <div class="lock-input"><input id="unlockInput" placeholder="輸入解鎖碼" autocomplete="off"></div>
+    <button class="lock-btn" id="unlockBtn">解鎖</button>
+    <br><a class="lock-link" href="https://agentone.metaepoch.life/link/channels/0KghAqovcW" target="_blank" rel="noopener">還沒有解鎖碼？向老師索取 ↗</a>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const API='https://fragrant-morning-2320luxcat-engine.pupss4897.workers.dev/';
+let activeGoal='fans',activeTab='topics',seed=0,last={topics:[],hooks:[]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function industry(){return $('#industry').value.trim()}
+function savedCode(){return localStorage.getItem('luxcat_code')||''}
+function isUnlocked(){return !!savedCode()}
+function updateHint(){const h=$('#hint');if(!h)return;h.textContent=isUnlocked()?'已解鎖・無限使用':'免費體驗 1 次・用完輸入解鎖碼繼續'}
+function openLock(){$('#lock').hidden=false;setTimeout(()=>$('#unlockInput').focus(),60)}
+function closeLock(){$('#lock').hidden=true}
+async function callAPI(code){const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({industry:industry(),goal:activeGoal,seed:++seed,code:code||''})});return res.json()}
+function show(data){last.topics=data.topics||[];last.hooks=data.hooks||[];activeTab='topics';$('#empty').style.display='none';$('#results').classList.add('show');$('#resultTitle').textContent=industry()+'｜短影音內容地圖';$('#resultMeta').textContent=(data.subtitle||'').toUpperCase();$('#coachTip').textContent=data.tip||'';$$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab==='topics'));render();if(innerWidth<821)$('#results').scrollIntoView({behavior:'smooth',block:'start'})}
+async function generate(){if(!industry()){toast('先告訴我你是什麼行業');$('#industry').focus();return}const btn=$('#generate'),old=btn.innerHTML;btn.disabled=true;btn.innerHTML='產生中…';try{const data=await callAPI(savedCode());if(data.error){toast('先告訴我你是什麼行業');return}if(data.locked){openLock();return}if(data.badCode){localStorage.removeItem('luxcat_code');updateHint();openLock();toast('解鎖碼已失效，請重新輸入');return}show(data)}catch(e){toast('連線失敗，請檢查網路再試一次')}finally{btn.disabled=false;btn.innerHTML=old}}
+async function tryUnlock(){const v=$('#unlockInput').value.trim();if(!v){toast('請輸入解鎖碼');return}if(!industry())$('#industry').value='範例';const b=$('#unlockBtn');b.disabled=true;try{const data=await callAPI(v);if(data.badCode){toast('解鎖碼不正確');$('#unlockInput').select();return}if(data.error){toast('請先輸入行業');return}localStorage.setItem('luxcat_code',v);closeLock();updateHint();if(data.topics)show(data);toast('解鎖成功・無限使用 ✨')}catch(e){toast('連線失敗，請稍後再試')}finally{b.disabled=false}}
+function render(){const data=activeTab==='topics'?last.topics:last.hooks;$('#resultList').innerHTML=(data||[]).map((x,i)=>`<article class="result-card ${activeTab==='hooks'?'hook-card':''}"><span class="number">${String(i+1).padStart(2,'0')}</span><span><b>${x}</b><small>${activeTab==='topics'?'可延伸：痛點・錯誤・案例・解法':'前三秒說完接著立刻補原因或畫面證據'}</small></span><button class="copy" data-copy="${i}" aria-label="複製">□</button></article>`).join('')}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('已複製可以去寫腳本了 ⚡')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('已複製可以去寫腳本了 ⚡')}}
+let timer;function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),1800)}
+$$('.goal').forEach(b=>b.addEventListener('click',()=>{activeGoal=b.dataset.goal;$$('.goal').forEach(x=>x.classList.toggle('active',x===b))}));
+$$('.example').forEach(b=>b.addEventListener('click',()=>{$('#industry').value=b.textContent;$('#industry').focus()}));
+$('#generate').addEventListener('click',generate);$('#reroll').addEventListener('click',generate);$('#industry').addEventListener('keydown',e=>{if(e.key==='Enter')generate()});
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.tab;$$('.tab').forEach(x=>x.classList.toggle('active',x===b));render()}));
+$('#resultList').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;copyText(last[activeTab][Number(b.dataset.copy)])});
+$('#unlockBtn').addEventListener('click',tryUnlock);
+$('#unlockInput').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock()});
+$('#lockClose').addEventListener('click',closeLock);
+$('#lock').addEventListener('click',e=>{if(e.target.id==='lock')closeLock()});
+updateHint();
+</script>
+
+<script>
+(function(){
+  const who=document.getElementById('tWho'),cli=document.getElementById('tClient'),out=document.getElementById('tPrompt'),ind=document.getElementById('industry');
+  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  function txt(mark){
+    const d=new Date(),day=(d.getMonth()+1)+' 月 '+d.getDate()+' 日';
+    const w=(who.value.trim()||ind.value.trim()||'【你的行業】'),c=cli.value.trim();
+    const m=s=>mark?'<mark>'+esc(s)+'</mark>':s;
+    return `你是我的短影音企劃。\n我是${m(w)}${c?'，我的客人主要是'+m(c):''}。\n\n請先上網搜尋：這一週（今天是 ${day}）台灣大家在討論的熱門話題、節日、新聞或流行趨勢。\n\n從裡面挑出 3 個跟我有關、我拍得出來的話題，每個話題給我：\n1. 為什麼這週大家在討論\n2. 我可以怎麼結合我的專業\n3. 影片開頭第一句（15 字以內，要讓人停下來）\n\n請用繁體中文，口語一點，不要太長。`;
+  }
+  function draw(){out.innerHTML=txt(true)}
+  [who,cli,ind].forEach(e=>e.addEventListener('input',draw));draw();
+  document.getElementById('tCopy').addEventListener('click',async()=>{const t=txt(false);try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+    const el=document.getElementById('toast');el.textContent='已複製！貼到 ChatGPT 或 Gemini 送出 ✦';el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2000)});
+})();
+</script>
+</body>
+</html>
