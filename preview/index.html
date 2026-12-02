@@ -71,6 +71,19 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
 .lock-btn{width:100%;height:54px;margin-top:12px;border:0;border-radius:14px;color:#fff;background:var(--dark);font-size:16px;font-weight:700}
 .lock-link{display:inline-block;margin-top:16px;color:var(--soft);font-size:14px;text-decoration:none;border-bottom:1px solid var(--line)}.lock-link:hover{color:var(--gold)}
 
+
+.hero-photo{width:120px;height:120px;margin:0 auto 18px;position:relative}.hero-photo img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 8%;border:3px solid #fff;box-shadow:0 10px 30px rgba(84,60,30,.18)}.hero-photo span{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:3px 12px;border-radius:999px;background:var(--dark);color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.eyebrow{font-style:normal!important;font-size:15px!important;letter-spacing:.08em}
+.kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--goldbg);color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em}.trend .kicker{background:rgba(217,189,132,.16);color:var(--gold2)}
+.course-tag{font-style:normal!important;font-weight:700}
+.about{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:center;margin:0 auto 70px;padding:10px 0}
+.about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:200px 200px 24px 24px;box-shadow:var(--shadow);background:#eee}
+.about-text h2{margin:10px 0 14px;font-family:"Noto Serif TC",serif;font-size:clamp(30px,4vw,42px)}
+.about-text .quote{font-family:"Noto Serif TC",serif;font-size:21px;line-height:1.75;color:var(--ink);padding-left:16px;border-left:3px solid var(--gold);margin-bottom:16px}
+.about-text p{color:var(--soft);font-size:16px}
+.stats{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}.stats b{display:block;font-family:"Noto Serif TC",serif;font-size:30px;color:var(--gold);line-height:1.2}.stats small{color:var(--mute);font-size:13px}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:22px}.about-photo{max-width:260px;margin:auto}.about-text .quote{font-size:18px}}
+
 /* 初階懶人包 */
 .pack{margin:0 auto 70px}.pack-head{text-align:center;margin-bottom:26px}.pack-head .en{color:var(--gold);font-size:15px;font-style:italic}.pack-head h2{margin-top:6px;font-family:"Noto Serif TC",serif;font-size:clamp(28px,4vw,40px)}.pack-head p{color:var(--soft);font-size:16px;margin-top:6px}
 .ptabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}.ptab{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--soft);font-size:15px;font-weight:700}.ptab.active{background:var(--dark);color:#fff;border-color:var(--dark)}.ptab small{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:15px;margin-right:6px}
@@ -91,11 +104,12 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
 </style>
 </head>
 <body>
-<header class="wrap nav"><div class="brand"><span class="brand-mark">LC</span><div><b>LUXCAT 未來商學院</b><small>SHORT VIDEO CLASS</small></div></div><div style="display:flex;gap:8px"><a class="nav-course" href="#pack" style="background:transparent;color:var(--ink);border:1px solid var(--line)">懶人包</a><a class="nav-course" href="https://agentone.metaepoch.life/link/channels/0KghAqovcW" target="_blank" rel="noopener">報名課程</a></div></header>
+<header class="wrap nav"><div class="brand"><span class="brand-mark">LC</span><div><b>LUXCAT 未來商學院</b><small>短影音實戰課</small></div></div><div style="display:flex;gap:8px"><a class="nav-course" href="#pack" style="background:transparent;color:var(--ink);border:1px solid var(--line)">懶人包</a><a class="nav-course" href="https://agentone.metaepoch.life/link/channels/0KghAqovcW" target="_blank" rel="noopener">報名課程</a></div></header>
 
 <main class="wrap">
   <section class="hero">
-    <span class="eyebrow en">Short Video Idea Engine</span>
+    <div class="hero-photo"><img src="laoshi_face.jpg" alt="綸綸老師"><span>綸綸老師</span></div>
+    <span class="eyebrow">綸綸老師的短影音選題工具</span>
     <h1>輸入你的行業<br>把<em>專業</em>變成流量</h1>
     <p>不用再問「今天要拍什麼？」<br>選一個目標，立刻拿到能拍的選題和前三秒開頭</p>
     <div class="steps"><span><b>01</b>輸入行業</span><span><b>02</b>選擇目標</span><span><b>03</b>直接開拍</span></div>
@@ -133,7 +147,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
 
   <section class="trend" id="trend">
     <div class="trend-head">
-      <div><span class="en">This Week's Trends</span><h2>不知道這週拍什麼？<br>叫 AI 幫你找<em>本週熱門</em></h2></div>
+      <div><span class="kicker">每週必用</span><h2>不知道這週拍什麼？<br>叫 AI 幫你找<em>本週熱門</em></h2></div>
       <p>填兩格，複製下面這段問法，貼到 ChatGPT 或 Gemini 就好</p>
     </div>
     <div class="trend-grid">
@@ -148,7 +162,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
         </ol>
       </div>
       <div class="prompt-box">
-        <div class="label en">YOUR PROMPT</div>
+        <div class="label">你的問法（自動帶入你填的字）</div>
         <pre id="tPrompt"></pre>
         <div class="prompt-actions">
           <button class="pbtn main" id="tCopy">複製問法</button>
@@ -160,7 +174,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
   </section>
 
   <section class="pack" id="pack">
-    <div class="pack-head"><span class="en">Starter Kit</span><h2>短影音初階懶人包</h2><p>留言領取的資料都在這裡，點上面的分頁就能看</p></div>
+    <div class="pack-head"><span class="kicker">留言領取區</span><h2>短影音初階懶人包</h2><p>你在影片下留言領取的資料，都在這裡</p></div>
     <div class="ptabs">
       <button class="ptab active" data-p="hot"><small>01</small>本週熱門話題 AI 問法</button>
       <button class="ptab" data-p="sfx"><small>02</small>AI 配音效指令</button>
@@ -263,10 +277,21 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
       <p class="pack-note">AI 幫你省時間，但最後按下發布的還是你。發之前一定自己讀一遍，改成你會講的話</p>
     </div>
   </section>
+
+  <section class="about">
+    <div class="about-photo"><img src="laoshi.jpg" alt="綸綸老師"></div>
+    <div class="about-text">
+      <span class="kicker">做這個工具的人</span>
+      <h2>我是綸綸老師</h2>
+      <p class="quote">「我陪很多素人開始拍短影音，<br>發現大家最卡的不是不會拍，<br>是不知道今天要拍什麼。」</p>
+      <p>所以我把自己每天在用的選題方法，做成這個工具。<br>美甲師、營養師、美髮師、新手媽媽，都可以直接用。<br>AI 幫你省時間，但真正讓客人留下來的，是你自己的故事。</p>
+      <div class="stats"><div><b>9 年</b><small>短影音經營</small></div><div><b>40 萬</b><small>主頻道粉絲</small></div><div><b>1,000 萬+</b><small>經營頻道半年觀看</small></div></div>
+    </div>
+  </section>
 </main>
 
 <section class="wrap course-cta" id="course">
-  <div><span class="course-tag en">LUXCAT Future Business School</span><h2>不只給你選題<br>陪你拍出被看見的短影音</h2><p>綸綸老師短影音實戰課：定位、選題、腳本、拍攝到變現，帶你把知道變成做得到</p></div>
+  <div><span class="course-tag">LUXCAT 未來商學院</span><h2>不只給你選題<br>陪你拍出被看見的短影音</h2><p>綸綸老師短影音實戰課：定位、選題、腳本、拍攝到變現，帶你把知道變成做得到</p></div>
   <div class="course-actions"><a class="course-button" href="https://agentone.metaepoch.life/link/channels/0KghAqovcW" target="_blank" rel="noopener">報名短影音課程 ↗</a><a class="course-button secondary" href="https://www.instagram.com/the.yunmu/" target="_blank" rel="noopener">追蹤綸綸老師</a></div>
 </section>
 
