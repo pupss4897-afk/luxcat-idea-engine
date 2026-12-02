@@ -84,6 +84,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
 .stats{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}.stats b{display:block;font-family:"Noto Serif TC",serif;font-size:30px;color:var(--gold);line-height:1.2}.stats small{color:var(--mute);font-size:13px}
 @media(max-width:860px){.about{grid-template-columns:1fr;gap:22px}.about-photo{max-width:260px;margin:auto}.about-text .quote{font-size:18px}}
 
+.about-top{margin:48px auto 10px}.about-top+.hero{padding-top:40px;border-top:1px solid var(--line)}
 /* 初階懶人包 */
 .pack{margin:0 auto 70px}.pack-head{text-align:center;margin-bottom:26px}.pack-head .en{color:var(--gold);font-size:15px;font-style:italic}.pack-head h2{margin-top:6px;font-family:"Noto Serif TC",serif;font-size:clamp(28px,4vw,40px)}.pack-head p{color:var(--soft);font-size:16px;margin-top:6px}
 .ptabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}.ptab{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--soft);font-size:15px;font-weight:700}.ptab.active{background:var(--dark);color:#fff;border-color:var(--dark)}.ptab small{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:15px;margin-right:6px}
@@ -107,8 +108,17 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
 <header class="wrap nav"><div class="brand"><span class="brand-mark">LC</span><div><b>LUXCAT 未來商學院</b><small>短影音實戰課</small></div></div><div style="display:flex;gap:8px"><a class="nav-course" href="#pack" style="background:transparent;color:var(--ink);border:1px solid var(--line)">懶人包</a><a class="nav-course" href="https://agentone.metaepoch.life/link/channels/0KghAqovcW" target="_blank" rel="noopener">報名課程</a></div></header>
 
 <main class="wrap">
+  <section class="about about-top">
+    <div class="about-photo"><img src="laoshi.jpg" alt="綸綸老師"></div>
+    <div class="about-text">
+      <span class="kicker">做這個工具的人</span>
+      <h2>我是綸綸老師</h2>
+      <p class="quote">「我陪很多素人開始拍短影音，<br>發現大家最卡的不是不會拍，<br>是不知道今天要拍什麼。」</p>
+      <p>所以我把自己每天在用的選題方法，做成這個工具。<br>美甲師、營養師、美髮師、新手媽媽，都可以直接用。<br>AI 幫你省時間，但真正讓客人留下來的，是你自己的故事。</p>
+      <div class="stats"><div><b>9 年</b><small>短影音經營</small></div><div><b>40 萬</b><small>主頻道粉絲</small></div><div><b>1,000 萬+</b><small>經營頻道半年觀看</small></div></div>
+    </div>
+  </section>
   <section class="hero">
-    <div class="hero-photo"><img src="laoshi_face.jpg" alt="綸綸老師"><span>綸綸老師</span></div>
     <span class="eyebrow">綸綸老師的短影音選題工具</span>
     <h1>輸入你的行業<br>把<em>專業</em>變成流量</h1>
     <p>不用再問「今天要拍什麼？」<br>選一個目標，立刻拿到能拍的選題和前三秒開頭</p>
@@ -278,16 +288,6 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
     </div>
   </section>
 
-  <section class="about">
-    <div class="about-photo"><img src="laoshi.jpg" alt="綸綸老師"></div>
-    <div class="about-text">
-      <span class="kicker">做這個工具的人</span>
-      <h2>我是綸綸老師</h2>
-      <p class="quote">「我陪很多素人開始拍短影音，<br>發現大家最卡的不是不會拍，<br>是不知道今天要拍什麼。」</p>
-      <p>所以我把自己每天在用的選題方法，做成這個工具。<br>美甲師、營養師、美髮師、新手媽媽，都可以直接用。<br>AI 幫你省時間，但真正讓客人留下來的，是你自己的故事。</p>
-      <div class="stats"><div><b>9 年</b><small>短影音經營</small></div><div><b>40 萬</b><small>主頻道粉絲</small></div><div><b>1,000 萬+</b><small>經營頻道半年觀看</small></div></div>
-    </div>
-  </section>
 </main>
 
 <section class="wrap course-cta" id="course">
