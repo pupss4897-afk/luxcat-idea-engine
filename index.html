@@ -96,6 +96,8 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
 .checks{display:grid;gap:10px}.check{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-size:16px}.check input{width:22px;height:22px;margin-top:2px;accent-color:#b8914e;flex:none}.check small{display:block;color:var(--mute);font-size:13px}.check.done{background:var(--goldbg)}
 .weeks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.week h4{font-family:"Noto Serif TC",serif;font-size:19px;margin-bottom:10px}.week h4 span{color:var(--gold);font-family:"Cormorant Garamond",serif;margin-right:8px}
 .progress{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:0 0 18px}.progress i{display:block;height:100%;width:0;background:var(--gold);transition:.3s}
+.score{display:flex;gap:22px;align-items:center;margin-top:20px;padding:20px 24px;border-radius:18px;background:var(--dark);color:#f4ede2;border:2px solid #7fcf9f}.score-n{flex:none;text-align:center;font-family:"Cormorant Garamond",serif}.score-n span{font-size:52px;font-weight:700;line-height:1;color:var(--gold2)}.score-n small{display:block;font-size:13px;color:#cfc4b2;font-family:"Noto Sans TC",sans-serif}.score h4{font-family:"Noto Serif TC",serif;font-size:21px}.score p{font-size:15px;color:#e3d8c6;margin-top:4px}.score.y{border-color:var(--gold2)}.score.r{border-color:#e98b7b}
+.rxs{display:grid;gap:10px}.rx{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;opacity:.45;transition:.2s}.rx b{font-size:12px;color:var(--gold);letter-spacing:.08em}.rx h4{font-family:"Noto Serif TC",serif;font-size:18px;margin:2px 0}.rx p{font-size:14px;color:var(--soft)}.rx.on{opacity:1;border-color:var(--gold);background:var(--goldbg)}
 .pack-note{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);border-radius:10px;background:var(--goldbg);color:var(--soft);font-size:14px}
 @media(max-width:860px){.rules,.weeks{grid-template-columns:1fr}.ppanel{padding:22px 18px}}
 
@@ -192,6 +194,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
       <button class="ptab" data-p="task"><small>04</small>素人 30 天任務表</button>
       <button class="ptab" data-p="shoot"><small>05</small>手機拍出質感檢查表</button>
       <button class="ptab" data-p="team"><small>06</small>AI 小編問法清單</button>
+      <button class="ptab" data-p="check"><small>07</small>跨年 IG 體檢表</button>
     </div>
 
     <div class="ppanel active" data-p="hot">
@@ -270,6 +273,31 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}::selecti
       </div>
     </div>
 
+    <div class="ppanel" data-p="check">
+      <h3>跨年 IG 體檢表</h3><p class="sub">10 題 3 分鐘，找出你的 IG 卡在哪。你也這樣做的，打勾就好（只會記在這台手機上）</p>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-k="h1"><span><b style="color:var(--gold);font-family:Cormorant Garamond,serif;margin-right:6px">01</b>每篇 hashtag 都放超過 5 個<small>放越多不會越紅，反而看起來像廣告</small></span></label>
+        <label class="check"><input type="checkbox" data-k="h2"><span><b style="color:var(--gold);font-family:Cormorant Garamond,serif;margin-right:6px">02</b>文案第一行沒寫你是做什麼的<small>例：「台中染髮｜顯白髮色推薦」客人才找得到你</small></span></label>
+        <label class="check"><input type="checkbox" data-k="h3"><span><b style="color:var(--gold);font-family:Cormorant Garamond,serif;margin-right:6px">03</b>只拍成品，沒有清單、步驟、比較<small>沒有「存起來下次用」的理由，就不會被收藏</small></span></label>
+        <label class="check"><input type="checkbox" data-k="h4"><span><b style="color:var(--gold);font-family:Cormorant Garamond,serif;margin-right:6px">04</b>從來沒叫人收藏或轉給朋友<small>客人不會自己想到，要直接說出來</small></span></label>
+        <label class="check"><input type="checkbox" data-k="h5"><span><b style="color:var(--gold);font-family:Cormorant Garamond,serif;margin-right:6px">05</b>開場第一句在打招呼、自我介紹<small>「哈囉大家好我是…」前 2 秒就被滑走</small></span></label>
+        <label class="check"><input type="checkbox" data-k="h6"><span><b style="color:var(--gold);font-family:Cormorant Garamond,serif;margin-right:6px">06</b>從沒用過「試用 Reels」<small>新開場直接發給粉絲，反應不好就浪費一支</small></span></label>
+        <label class="check"><input type="checkbox" data-k="h7"><span><b style="color:var(--gold);font-family:Cormorant Garamond,serif;margin-right:6px">07</b>片子常超過 60 秒，卻只講一件事<small>講完就收，拖越長越多人滑走</small></span></label>
+        <label class="check"><input type="checkbox" data-k="h8"><span><b style="color:var(--gold);font-family:Cormorant Garamond,serif;margin-right:6px">08</b>主要靠轉貼別人的影片、圖<small>搬運內容會被移出推薦</small></span></label>
+        <label class="check"><input type="checkbox" data-k="h9"><span><b style="color:var(--gold);font-family:Cormorant Garamond,serif;margin-right:6px">09</b>一週發不到 3 篇<small>斷斷續續，IG 跟客人都記不住你</small></span></label>
+        <label class="check"><input type="checkbox" data-k="h10"><span><b style="color:var(--gold);font-family:Cormorant Garamond,serif;margin-right:6px">10</b>只看按讚，沒看收藏和轉傳<small>按讚最不準，收藏和轉傳才是 IG 在看的</small></span></label>
+      </div>
+      <div class="score" id="hScore"><div class="score-n"><span id="hNum">0</span><small>/ 10 個勾</small></div><div><h4 id="hName">🟢 跟上了</h4><p id="hDesc">你的方法是對的，把有效的那種片多拍幾支</p></div></div>
+      <h3 style="font-size:21px;margin-top:26px">對症處方｜勾到哪題，就改哪一區</h3><p class="sub" id="hRxSub">勾完上面的題目，這裡會亮出你要先改的地方</p>
+      <div class="rxs">
+        <div class="rx" data-q="1,2"><b>第 1・2 題</b><h4>文案找得到你</h4><p>第一行寫「地區＋服務＋好處」，hashtag 最多 5 個，挑最準的</p></div>
+        <div class="rx" data-q="3,4"><b>第 3・4 題</b><h4>讓人想收藏</h4><p>每週至少 1 篇清單／步驟／比較，結尾直接說「先收藏，下次用得到」</p></div>
+        <div class="rx" data-q="5,6"><b>第 5・6 題</b><h4>開場留得住人</h4><p>第一句直接講客人的問題；同主題拍 2 種開場，先用試用 Reels 測</p></div>
+        <div class="rx" data-q="7,8"><b>第 7・8 題</b><h4>做自己的內容</h4><p>一支片只講一件事，15～30 秒；自己入鏡、自己講，就是最好的原創</p></div>
+        <div class="rx" data-q="9,10"><b>第 9・10 題</b><h4>穩定＋看對數字</h4><p>一週 3～5 篇，排好固定時間；每週日記下收藏和轉傳</p></div>
+      </div>
+      <p class="pack-note">不用一次全改。一週改一區，每週日記下收藏、轉傳、留言，跟自己上週比；連 2 週沒動，就換下一區</p>
+    </div>
     <div class="ppanel" data-p="team">
       <h3>AI 小編問法清單</h3><p class="sub">把 AI 當成你的 5 個小編。【】的地方會自動換成你在上面填的行業和客人</p>
       <div class="prompt"><div class="t">小編 01｜寫文案</div><pre>我是【你的行業】，客人主要是【你的客人】。
@@ -369,7 +397,8 @@ updateHint();
   const KEY='luxcat_pack_checks';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   const boxes=[...document.querySelectorAll('.check input')];
   function bar(){const t=boxes.filter(b=>b.dataset.k.startsWith('t')),d=t.filter(b=>b.checked).length;const i=document.getElementById('taskBar');if(i)i.style.width=(d/t.length*100)+'%'}
-  boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.closest('.check').classList.toggle('done',b.checked);b.addEventListener('change',()=>{st[b.dataset.k]=b.checked;b.closest('.check').classList.toggle('done',b.checked);try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}bar()})});bar();
+  function hc(){const hs=boxes.filter(b=>/^h\d+$/.test(b.dataset.k)),on=hs.filter(b=>b.checked).map(b=>+b.dataset.k.slice(1)),n=on.length,sc=document.getElementById('hScore');if(!sc)return;document.getElementById('hNum').textContent=n;sc.classList.toggle('y',n>=3&&n<=5);sc.classList.toggle('r',n>=6);const L=n<=2?['🟢 跟上了','你的方法是對的，把有效的那種片多拍幾支']:n<=5?['🟡 卡一半','有在努力，但力氣用錯地方。先改下面亮起來、勾最多的那一區']:['🔴 還停在年初','不是你不會拍，是方法舊了。照下面亮起來的區，一週改一區'];document.getElementById('hName').textContent=L[0];document.getElementById('hDesc').textContent=L[1];document.querySelectorAll('.rx').forEach(r=>r.classList.toggle('on',r.dataset.q.split(',').some(q=>on.includes(+q))));document.getElementById('hRxSub').textContent=n?'亮起來的就是你要先改的':'勾完上面的題目，這裡會亮出你要先改的地方'}
+  boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.closest('.check').classList.toggle('done',b.checked);b.addEventListener('change',()=>{st[b.dataset.k]=b.checked;b.closest('.check').classList.toggle('done',b.checked);try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}bar();hc()})});bar();hc();
 })();
 </script>
 </body>
